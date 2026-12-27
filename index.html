@@ -90,6 +90,35 @@ h2{font:800 18px Unbounded,system-ui,sans-serif;margin:0}
 #list b,#list small{grid-column:2}
 #list small{color:var(--mut)}
 #list button{grid-column:3;grid-row:1/span 2;background:var(--bg);padding:4px 12px}
+.pcard,.bcard{background:linear-gradient(135deg,#1452ff,#07133d);color:#fff;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 8px 20px #1452ff55}
+.pcard{height:108px;margin:6px 28px 0;transition:transform .7s cubic-bezier(.5,0,.3,1)}
+.pcard.in{transform:translateY(112%)}
+.pcard b,.bcard b{font:600 17px/1.2 Unbounded,system-ui,sans-serif;white-space:nowrap}
+.term{position:relative;z-index:1;background:var(--bg);border:3px solid var(--ink);border-radius:22px;padding:18px;min-height:114px;text-align:center;margin-bottom:10px}
+.term .price{margin-top:4px}
+#perr{color:var(--bad)}
+#wmsg{font-weight:800}
+#wallet h2{margin:16px 0 8px}
+.bcard{margin-bottom:22px}
+.sheet{max-height:92vh;overflow:auto}
+#wbtn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;width:62px;height:62px;border-radius:50%;background:#1452ff;color:#fff;border-color:#fff;font-size:28px;padding:0;box-shadow:0 6px 18px #0006}
+#wallet{position:fixed;inset:0;z-index:18;background:var(--bg);overflow:auto;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 60px}
+.wbox{max-width:460px;margin:auto}
+.wbox header{margin-bottom:6px}
+.bal{font:800 34px Unbounded,system-ui,sans-serif;text-align:center;margin:12px 0}
+.bcard{height:200px}
+#wallet ul{list-style:none;padding:0;display:grid;gap:6px}
+#wallet li{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:14px;padding:10px 14px}
+#wallet li span{flex:1}
+#wallet li button{background:#1452ff;color:#fff;padding:6px 10px}
+#wallet input,#wallet summary{margin-bottom:8px}
+.info{max-width:1180px;margin:auto;padding:12px 16px 110px;border-top:3px solid #1452ff}
+.info h2{margin:28px 0 10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.cards div,.info details{background:var(--card);border-radius:14px;padding:14px}
+.cards b{display:block;color:#1452ff}
+.info details{margin-bottom:8px}
+.info summary{font-weight:800;cursor:pointer}
 </style>
 </head>
 <body>
@@ -139,29 +168,41 @@ h2{font:800 18px Unbounded,system-ui,sans-serif;margin:0}
 </section>
 <section id="board">
 <h2>Табло прибытия</h2>
-<div id="addf" hidden>
-<label>Откуда<select id="fa"></select></label>
-<label>Прибыл в<select id="fb"></select></label>
-<label>Рейс<input id="fn" maxlength="12"></label>
-<label>Время<input id="ft" type="time"></label>
-<label>Самолёт<select id="fp"><option>Boeing 747-800</option><option>Airbus A320</option><option>Бизнес-джет</option><option>Ил-76МД</option><option>Cessna 152</option><option>Cessna 172</option><option>Beechcraft Bonanza G36</option></select></label>
-<button class="go" id="add">Поставить на табло</button>
-<p id="ferr" role="alert"></p>
-</div>
 <label>Аэропорт<select id="flt"></select></label>
 <p id="bst" aria-live="polite">Загружаю табло…</p>
 <ul id="list"></ul>
 </section>
 </div>
 </main>
+<footer class="info">
+<h2>О нас</h2><p>Chibistan airlines — авиакомпания Чибистана. Летаем из маленьких аэропортов и больших столиц, возим пассажиров, друзей и грузы.</p>
+<h2>Наш флот</h2><div class="cards"><div><b>Boeing 747-800</b>Двухпалубный гигант примерно на 400 мест.</div><div><b>Airbus A320</b>Быстрый и удобный, до 180 мест.</div><div><b>Бизнес-джет</b>Тихий самолёт для своих.</div><div><b>Ил-76МД</b>Грузовой богатырь, берёт около 48 тонн.</div><div><b>Beechcraft Bonanza G36</b>Комфорт для тебя и четырёх друзей, до 400 км.</div><div><b>Cessna 172 и 152</b>Экскурсии с красивым видом из окна.</div></div>
+<h2>Наши услуги</h2><div class="cards"><div><b>Рейсы по миру</b>Больше четырёх тысяч аэропортов.</div><div><b>Экскурсии</b>Два круга над любым местом рядом с аэропортом.</div><div><b>Грузы</b>Перевозим на Ил-76МД всё большое и тяжёлое.</div><div><b>Chibi Bank</b>Своя карта, зарплата и оплата билетов.</div></div>
+<h2>Вопросы и ответы</h2><details><summary>Сколько багажа можно взять?</summary><p>Чемодан до 23 кг и ручную кладь до 8 кг. В Cessna — только рюкзак.</p></details><details><summary>Можно с животными?</summary><p>Да, кошек и маленьких собак в переноске.</p></details><details><summary>Когда приезжать в аэропорт?</summary><p>За 2 часа до вылета, на экскурсию — за 30 минут.</p></details><details><summary>Как получить чиб. грн?</summary><p>Оформи карту в кошельке, а деньги на неё выдаст владелец.</p></details><details><summary>Как вернуть билет?</summary><p>Напиши в кассу не позже чем за сутки до вылета.</p></details><details><summary>Это настоящие билеты?</summary><p>Нет, это игра: деньги и билеты ненастоящие.</p></details>
+<h2>Контакты</h2><p>Телефон: +999 (28) 700-70-70<br>Почта: info@chibistan.example<br>Касса: аэропорт Тронхейм, стойка 7, круглосуточно</p><p>© 2026 Chibistan airlines. Вымышленная авиакомпания.</p>
+</footer>
+<button id="wbtn" aria-label="Кошелёк">👛</button>
+<div id="wallet" hidden><div class="wbox">
+<header><h2>Кошелёк</h2><button id="wx" aria-label="Закрыть">×</button></header>
+<p id="wmsg" role="alert"></p>
+<div id="wnew" hidden><input id="wname" maxlength="15" placeholder="Твоё имя"><button class="go" id="wmake">Оформить карту</button></div>
+<div id="wmine" hidden><div class="bal" id="wbal"></div><div class="bcard"><span>Chibi Bank</span><b id="wnum"></b><span id="whold"></span></div><h2>Операции</h2><ul id="wlog"></ul></div>
+<details id="wadm"><summary>Я владелец</summary>
+<input id="wkey" type="password" placeholder="Пароль из server.py">
+<input id="wsum" type="number" min="1" inputmode="numeric" placeholder="Сколько выдать">
+<input id="wwhat" maxlength="60" placeholder="За что (зарплата)">
+<button id="wlist">Показать людей</button> <button id="wall">Выдать всем</button>
+<ul id="wusers"></ul></details>
+</div></div>
 <div id="pay">
 <div class="sheet" role="dialog" aria-label="Оплата Chibi Pay">
 <div class="ph">Chibi Pay<button id="px" aria-label="Закрыть">×</button></div>
 <div id="pform">
 <p id="proute"></p>
 <div class="drop" id="drop" aria-live="polite"></div>
-<div class="price" id="psum"></div>
-<div class="paycard"><span>Чибистанская карта</span><b>•••• 2870</b></div>
+<div class="pcard" id="pcard"><span>Chibi Bank</span><b id="pnum"></b><small id="phold"></small></div>
+<div class="term"><span>К оплате</span><div class="price" id="psum"></div></div>
+<p id="perr" role="alert"></p>
 <button class="go" id="pok">Оплатить</button>
 </div>
 <div id="pdone" aria-live="polite">
@@ -337,6 +378,7 @@ $('buy').onclick=()=>{
   $('err').textContent=bad; if(bad)return;
   order={raw,t,friends};
   $('proute').textContent=`${t.a.n} → ${t.b.n}`;
+  $('pok').disabled=false; $('pcard').classList.remove('in'); $('perr').textContent=''; cardFace();
   pay.className='open'; roll(t);
 };
 function range(){return $('craft').value==='Beechcraft Bonanza G36'?400:tour?500:Infinity}
@@ -349,10 +391,14 @@ function roll(t){
 }
 $('px').onclick=()=>{pay.className=''};
 pay.onclick=e=>{if(e.target===pay&&pay.className==='open')pay.className=''};
-$('pok').onclick=()=>{
-  pay.className='open paying'; $('pmsg').textContent='Оплата…';
-  setTimeout(()=>{pay.className='open paying ok';$('pmsg').textContent='Оплачено '+order.t.grn;try{navigator.vibrate([30,60,30])}catch(e){}},1400);
-  setTimeout(()=>{pay.className='paying ok';issue()},3200);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+$('pok').onclick=async()=>{
+  $('pok').disabled=true; $('perr').textContent=''; $('pcard').classList.add('in');
+  await sleep(800); pay.className='open paying'; $('pmsg').textContent='Оплата…';
+  const [err]=await Promise.all([charge(order),sleep(900)]);
+  if(err){pay.className='open';$('pcard').classList.remove('in');$('pok').disabled=false;$('perr').textContent=err;return}
+  pay.className='open paying ok'; $('pmsg').textContent='Оплачено '+order.t.grn; try{navigator.vibrate([30,60,30])}catch(e){}
+  await sleep(1800); pay.className='paying ok'; issue();
 };
 function issue(){
   const {raw,t}=order;
@@ -414,46 +460,93 @@ $('tearBtn').onclick=()=>{
   const step=now=>{ if(torn)return; rip(from+Math.max(0,now-t0)/800); auto=requestAnimationFrame(step) };
   auto=requestAnimationFrame(step);
 };
-const nm=c=>AP.find(x=>x.c===c)?.n||c, clock=()=>new Date().toTimeString().slice(0,5);
-$('fa').innerHTML=$('fb').innerHTML=$('a').innerHTML;
+const nm=c=>AP.find(x=>x.c===c)?.n||c;
 $('flt').innerHTML='<option value="">Все аэропорты</option>'+$('a').innerHTML.replace(/<option value="">[^<]*<\/option>/,'');
-$('fn').value='CH-'+(100+rnd(900)); $('ft').value=clock();
 $('toBoard').onclick=()=>$('board').scrollIntoView({behavior:'smooth'});
-let db=null, owner=false, rows=null;
+let rows=[];
 function show(){
-  if(!rows)return;
-  const want=$('flt').value, list=rows.filter(r=>!want||r.to===want);
-  $('list').replaceChildren(...list.map(r=>{
-    const li=document.createElement('li'), put=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;li.append(e);return e};
-    put('time',r.time); put('b',`${nm(r.from)} → ${nm(r.to)}`);
-    if(owner){const x=put('button','×');x.setAttribute('aria-label','Убрать рейс');x.onclick=()=>db.doc('arrivals/'+r.id).delete().catch(()=>{$('bst').textContent='Не получилось убрать рейс.'})}
-    put('small',`Прибыл ${r.date} · ${r.flight} · ${r.plane}`);
+  const want=$('flt').value&&nm($('flt').value).toLowerCase(), list=rows.filter(r=>!want||nm(r[2]).toLowerCase()===want);
+  $('list').replaceChildren(...list.map(([time,from,to,flight,plane])=>{
+    const li=document.createElement('li'), put=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;li.append(e)};
+    put('time',time); put('b',`${nm(from)} → ${nm(to)}`); put('small',['Прибыл',flight,plane].filter(Boolean).join(' · '));
     return li;
   }));
   $('bst').textContent=list.length?'':'Пока ни один рейс не прибыл.';
 }
+function load(){
+  fetch('arrivals.txt?'+Date.now()).then(r=>{if(!r.ok)throw 0;return r.text()}).then(text=>{
+    rows=text.split('\n').map(l=>l.trim()).filter(l=>l&&l[0]!=='#').map(l=>l.split(',').map(v=>v.trim())).filter(r=>r.length>=3).reverse();
+    show();
+  }).catch(()=>{$('bst').textContent='Не получилось загрузить табло.'});
+}
 $('flt').onchange=show;
-$('add').onclick=async()=>{
-  const from=$('fa').value, to=$('fb').value, flight=$('fn').value.trim(), time=$('ft').value||clock();
-  if(!from||!to||from===to||!flight){$('ferr').textContent='Выбери два разных аэропорта и напиши номер рейса.';return}
-  $('ferr').textContent=''; $('add').disabled=true;
-  const id=Date.now().toString(36)+rnd(1e6), date=new Date().toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit'});
-  try{
-    await db.doc('arrivals/'+id).set({id,from,to,flight,time,date,plane:$('fp').value,ts:Date.now()});
-    $('fn').value='CH-'+(100+rnd(900)); $('ft').value=clock();
-  }catch(e){$('ferr').textContent='Не получилось сохранить. Попробуй ещё раз.'}
-  $('add').disabled=false;
+load(); setInterval(load,60000);
+let BANK='';
+const bankReady=fetch('server.txt?'+Date.now()).then(r=>r.ok?r.text():'').then(x=>{BANK=(x.split('\n').map(l=>l.trim()).find(l=>l.startsWith('http'))||'').replace(/\/+$/,'')}).catch(()=>{});
+async function api(path,data){
+  let j;
+  try{const r=await fetch(BANK+path,{method:'POST',headers:{'Content-Type':'application/json','ngrok-skip-browser-warning':'1'},body:JSON.stringify(data)});j=await r.json()}
+  catch(e){throw new Error('Банк не отвечает: сервер выключен.')}
+  if(j.error)throw new Error(j.error);
+  return j;
+}
+const token=()=>{try{return localStorage.getItem('card')}catch(e){return null}};
+const som=n=>n.toLocaleString('ru-RU')+' чиб. грн', spaced=c=>c.replace(/(.{4})/g,'$1 ').trim();
+async function charge({t}){
+  await bankReady; if(!BANK)return '';
+  if(!token())return 'Сначала оформи карту: кнопка 👛 в углу.';
+  try{await api('/pay',{token:token(),sum:parseInt(t.grn.replace(/\D/g,''),10),what:`Билет ${t.a.c} → ${t.b.c}`});return ''}catch(e){return e.message}
+}
+async function cardFace(){
+  $('pnum').textContent='•••• •••• •••• ••••'; $('phold').textContent='';
+  await bankReady;
+  if(!BANK){$('pnum').textContent='2870 0000 0000 0000';$('phold').textContent='ДЕМО-КАРТА';return}
+  if(!token()){$('phold').textContent='Карты ещё нет';return}
+  try{const u=await api('/me',{token:token()});$('pnum').textContent=spaced(u.card);$('phold').textContent=`${u.name.toUpperCase()} · ${som(u.balance)}`}catch(e){$('perr').textContent=e.message}
+}
+function line(left,right){const li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('b');a.textContent=left;b.textContent=right;li.append(a,b);return li}
+function mine(u){
+  $('wmine').hidden=false; $('wnew').hidden=true;
+  $('wbal').textContent=som(u.balance); $('wnum').textContent=spaced(u.card); $('whold').textContent=u.name.toUpperCase();
+  $('wlog').replaceChildren(...u.log.map(o=>line(`${o.what} · ${o.time}`,(o.sum>0?'+':'−')+som(Math.abs(o.sum)))));
+}
+async function refresh(){
+  await bankReady;
+  if(!BANK){$('wmsg').textContent='Банк ещё не подключён: запусти server.py и впиши адрес ngrok в server.txt.';return}
+  if(!token()){$('wnew').hidden=false;$('wmine').hidden=true;return}
+  try{mine(await api('/me',{token:token()}));$('wmsg').textContent=''}
+  catch(e){$('wmsg').textContent=e.message;if(e.message==='Карта не найдена'){$('wnew').hidden=false;$('wmine').hidden=true}}
+}
+$('wbtn').onclick=()=>{$('wallet').hidden=false;$('wmsg').textContent='';refresh()};
+$('wx').onclick=()=>{$('wallet').hidden=true};
+setInterval(()=>{if(!$('wallet').hidden&&BANK&&token())refresh()},15000);
+$('wmake').onclick=async()=>{
+  const name=$('wname').value.trim(), bad=check(name);
+  if(bad){$('wmsg').textContent=bad;return}
+  $('wmake').disabled=true;
+  try{const u=await api('/card',{name:name[0].toUpperCase()+name.slice(1)});localStorage.setItem('card',u.token);$('wmsg').textContent='';mine(u)}catch(e){$('wmsg').textContent=e.message}
+  $('wmake').disabled=false;
 };
-(async()=>{
-  const fail=text=>{$('bst').textContent=text}, wait=setTimeout(fail,10000,'Табло не загрузилось. Проверь, что ты вошёл в Claude.');
-  db=await window.claude?.use('db')||null;
-  if(!db){clearTimeout(wait);return fail('Табло видно только тем, кто вошёл в Claude.')}
-  const user=await window.claude.use('user'); owner=(await user?.isOwner())??false;
-  $('addf').hidden=!owner;
-  db.collection('arrivals').orderBy('ts','desc').limit(50).onSnapshot(
-    snap=>{clearTimeout(wait);rows=snap.docs.map(d=>d.data());show()},
-    ()=>{clearTimeout(wait);fail('Не получилось загрузить табло.')});
-})();
+async function admin(path,extra){
+  await bankReady;
+  try{
+    const {users}=await api(path,{key:$('wkey').value.trim(),...extra});
+    $('wusers').replaceChildren(...users.map(u=>{
+      const li=line(`${u.name} ··${u.card.slice(-4)}`,som(u.balance)), btn=document.createElement('button');
+      btn.textContent='Выдать'; btn.onclick=()=>give(u.card); li.append(btn); return li;
+    }));
+    await refresh();
+    $('wmsg').textContent=path==='/give'?'Деньги выданы.':users.length?'':'Пока никто не оформил карту.';
+  }catch(e){$('wmsg').textContent=e.message}
+  $('wallet').scrollTop=path==='/give'?0:$('wallet').scrollTop;
+}
+function give(card){
+  const sum=parseInt($('wsum').value,10);
+  if(!(sum>0)){$('wmsg').textContent='Напиши, сколько выдать.';$('wallet').scrollTop=0;return}
+  admin('/give',{card,sum,what:$('wwhat').value.trim()});
+}
+$('wlist').onclick=()=>admin('/users');
+$('wall').onclick=()=>give('all');
 paint(); route();
 </script>
 </body>
