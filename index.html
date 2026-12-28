@@ -481,12 +481,20 @@ function load(){
 }
 $('flt').onchange=show;
 load(); setInterval(load,60000);
-let BANK='';
-const bankReady=fetch('server.txt?'+Date.now()).then(r=>r.ok?r.text():'').then(x=>{BANK=(x.split('\n').map(l=>l.trim()).find(l=>l.startsWith('http'))||'').replace(/\/+$/,'')}).catch(()=>{});
+let BANK='', bankWhy='';
+function findBank(x){
+  const m=x.replace(/[a-z0-9.-]*tvoy-adres[a-z0-9.-]*/gi,'').match(/([a-z0-9-]+\.)+ngrok[a-z-]*\.(app|dev|io)/i);
+  if(m)return 'https://'+m[0];
+  const own=x.split('\n').map(l=>l.trim()).filter(l=>l[0]!=='#').join(' ').match(/https:\/\/[^\s"'<>]+/);
+  return own?own[0].replace(/\/+$/,''):'';
+}
+const bankReady=fetch('server.txt?'+Date.now()).then(r=>{if(!r.ok)throw 0;return r.text()}).then(x=>{
+  BANK=findBank(x); if(!BANK)bankWhy='В server.txt нет адреса ngrok. Впиши туда адрес вида https://….ngrok-free.app';
+}).catch(()=>{bankWhy='Не нахожу server.txt рядом с index.html.'});
 async function api(path,data){
   let j;
   try{const r=await fetch(BANK+path,{method:'POST',headers:{'Content-Type':'application/json','ngrok-skip-browser-warning':'1'},body:JSON.stringify(data)});j=await r.json()}
-  catch(e){throw new Error('Банк не отвечает: сервер выключен.')}
+  catch(e){throw new Error('Банк не отвечает по адресу '+BANK+'. Проверь, что открыты оба окна: server.py и ngrok.')}
   if(j.error)throw new Error(j.error);
   return j;
 }
@@ -512,7 +520,7 @@ function mine(u){
 }
 async function refresh(){
   await bankReady;
-  if(!BANK){$('wmsg').textContent='Банк ещё не подключён: запусти server.py и впиши адрес ngrok в server.txt.';return}
+  if(!BANK){$('wmsg').textContent='Банк не подключён. '+bankWhy;return}
   if(!token()){$('wnew').hidden=false;$('wmine').hidden=true;return}
   try{mine(await api('/me',{token:token()}));$('wmsg').textContent=''}
   catch(e){$('wmsg').textContent=e.message;if(e.message==='Карта не найдена'){$('wnew').hidden=false;$('wmine').hidden=true}}
